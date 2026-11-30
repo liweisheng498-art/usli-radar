@@ -1,0 +1,24 @@
+{
+  "name": "美股流动性与风险雷达 · USLI",
+  "short_name": "USLI雷达",
+  "description": "美股市场流动性四支柱量化评分、美国通胀/利率/纳指P/E与风险计价每日监控雷达",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

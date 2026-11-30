@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+logs/
+*.log
+com.usli.daily.plist
+install_schedule.sh
+uninstall_schedule.sh
+run_daily_usli.sh
+usli_dashboard_fullpage.png
+usli_v4_risk_preview.png
+usli_v45_macro_preview.png
+usli_inf_ixic_preview.png
+usli_iphone_preview.png
+us_liquidity_dashboard_2026_11.png
+us_liquidity_dashboard_latest.png
+US_Market_Liquidity_Model_2026.xlsx
