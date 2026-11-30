@@ -388,17 +388,19 @@ def refresh_macro_valuation_live(raw: Dict[str, float], today_str: str) -> Dict:
     return data
 
 
-def send_bark_notification(
+def send_push_notifications(
     res: Dict,
     delta: float,
     market_extra: Dict,
     macro_val: Dict,
     today_str: str,
 ) -> None:
-    """Send daily iOS push notification via Bark when BARK_URL env var is provided."""
-    bark_url = os.environ.get("BARK_URL", "").strip().rstrip("/")
-    if not bark_url:
-        return
+    """Send daily mobile push notifications across whichever channel secrets are configured:
+    - FEISHU_WEBHOOK (Feishu/Lark bot interactive card)
+    - PUSHPLUS_TOKEN (WeChat PushPlus, zero extra iOS app needed)
+    - WECOM_WEBHOOK  (WeCom group bot markdown)
+    - BARK_URL       (iOS Bark app)
+    """
     dashboard_url = os.environ.get(
         "DASHBOARD_URL", "https://liweisheng498-art.github.io/usli-radar/"
     ).strip()
@@ -408,7 +410,7 @@ def send_bark_notification(
     tot = res["total_score"]
     sp500 = market_extra.get("sp500") or 7295.0
     sp_chg = market_extra.get("sp500_chg")
-    sp_chg_txt = f"{sp_chg:+.2f}%" if sp_chg is not None else ""
+    sp_chg_txt = f" ({sp_chg:+.2f}%)" if sp_chg is not None else ""
     usdjpy = market_extra.get("usdjpy") or 159.53
     ndx_pe = (macro_val.get("valuation") or [{}])[-1].get("ndx_pe", 19.1)
 
@@ -425,33 +427,110 @@ def send_bark_notification(
 
     short_reg = res["regime"].split("/")[0].strip()
     title = f"USLI 雷达 {tot:.1f} ({delta:+.1f}) · {short_reg}"
-    body = (
-        f"{today_str} | SPX {sp500:,.0f} {sp_chg_txt} | 10Y {r['ust10y_pct']:.2f}% | "
-        f"纳指PE {ndx_pe:.1f}x\n风控状态：{alert_str} · 点击打开交互日报"
-    )
-    payload = json.dumps(
-        {
-            "title": title,
-            "body": body,
-            "url": dashboard_url,
-            "icon": icon_url,
-            "group": "USLI雷达",
-            "sound": "minuet",
-        },
-        ensure_ascii=False,
-    ).encode("utf-8")
 
-    try:
-        req = urllib.request.Request(
-            bark_url,
-            data=payload,
-            headers={"Content-Type": "application/json; charset=utf-8"},
-            method="POST",
+    def _post_json(url: str, obj: Dict, label: str) -> None:
+        try:
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(obj, ensure_ascii=False).encode("utf-8"),
+                headers={"Content-Type": "application/json; charset=utf-8"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                print(f"[{label} OK] status={resp.status}")
+        except Exception as exc:
+            print(f"[{label} WARN] failed: {exc}")
+
+    # 1) Feishu / Lark Bot Interactive Card
+    feishu_url = os.environ.get("FEISHU_WEBHOOK", "").strip()
+    if feishu_url:
+        hdr_color = "red" if tot < 35 else ("orange" if tot < 50 else ("green" if tot >= 60 else "blue"))
+        card_payload = {
+            "msg_type": "interactive",
+            "card": {
+                "header": {
+                    "template": hdr_color,
+                    "title": {"tag": "plain_text", "content": title},
+                },
+                "elements": [
+                    {
+                        "tag": "markdown",
+                        "content": (
+                            f"**日期**：{today_str}  ｜  **象限**：{res['regime']}\n"
+                            f"**S&P 500**：{sp500:,.1f}{sp_chg_txt}  ｜  **纳指 100 P/E**：{ndx_pe:.1f}x\n"
+                            f"**10Y 美债 / TIPS**：{r['ust10y_pct']:.2f}% / {r['tips10y_pct']:.2f}%  ｜  **USD/JPY**：{usdjpy:.2f}\n"
+                            f"**风控警报**：{alert_str}\n"
+                            f"**策略建议**：{res['action']}"
+                        ),
+                    },
+                    {
+                        "tag": "action",
+                        "actions": [
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "打开 USLI 完整交互日报"},
+                                "type": "primary",
+                                "url": dashboard_url,
+                            }
+                        ],
+                    },
+                ],
+            },
+        }
+        _post_json(feishu_url, card_payload, "FEISHU PUSH")
+
+    # 2) WeChat PushPlus (Zero extra app on iPhone)
+    pp_token = os.environ.get("PUSHPLUS_TOKEN", "").strip()
+    if pp_token:
+        html_content = (
+            f"<h3>{title}</h3>"
+            f"<p><b>日期：</b>{today_str}<br/>"
+            f"<b>当前象限：</b>{res['regime']}<br/>"
+            f"<b>S&amp;P 500：</b>{sp500:,.1f}{sp_chg_txt}<br/>"
+            f"<b>10Y 美债 / TIPS：</b>{r['ust10y_pct']:.2f}% / {r['tips10y_pct']:.2f}%<br/>"
+            f"<b>USD/JPY：</b>{usdjpy:.2f} ｜ <b>纳指 100 P/E：</b>{ndx_pe:.1f}x<br/>"
+            f"<b>风控状态：</b>{alert_str}<br/>"
+            f"<b>策略建议：</b>{res['action']}</p>"
+            f"<p><a href='{dashboard_url}' style='display:inline-block;padding:10px 18px;background:#F59E0B;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold'>点击打开 iPhone 完整交互日报 &rarr;</a></p>"
         )
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            print(f"[BARK PUSH OK] status={resp.status}")
-    except Exception as exc:
-        print(f"[BARK PUSH WARN] failed: {exc}")
+        _post_json(
+            "https://www.pushplus.plus/send",
+            {"token": pp_token, "title": title, "content": html_content, "template": "html"},
+            "WECHAT PUSHPLUS",
+        )
+
+    # 3) WeCom (Enterprise WeChat) Group Bot
+    wecom_url = os.environ.get("WECOM_WEBHOOK", "").strip()
+    if wecom_url:
+        md = (
+            f"### {title}\n"
+            f"> 日期：{today_str} ｜ 象限：{res['regime']}\n"
+            f"> S&P 500：**{sp500:,.1f}{sp_chg_txt}** ｜ 纳指 P/E：**{ndx_pe:.1f}x**\n"
+            f"> 10Y / TIPS：**{r['ust10y_pct']:.2f}% / {r['tips10y_pct']:.2f}%** ｜ USD/JPY：**{usdjpy:.2f}**\n"
+            f"> 风控状态：{alert_str}\n\n"
+            f"[👉 点击打开完整交互日报]({dashboard_url})"
+        )
+        _post_json(wecom_url, {"msg_type": "markdown", "markdown": {"content": md}}, "WECOM PUSH")
+
+    # 4) Bark (Optional iOS Push)
+    bark_url = os.environ.get("BARK_URL", "").strip().rstrip("/")
+    if bark_url:
+        body = (
+            f"{today_str} | SPX {sp500:,.0f}{sp_chg_txt} | 10Y {r['ust10y_pct']:.2f}% | "
+            f"纳指PE {ndx_pe:.1f}x\n风控状态：{alert_str} · 点击打开交互日报"
+        )
+        _post_json(
+            bark_url,
+            {
+                "title": title,
+                "body": body,
+                "url": dashboard_url,
+                "icon": icon_url,
+                "group": "USLI雷达",
+                "sound": "minuet",
+            },
+            "BARK PUSH",
+        )
 
 
 def load_history() -> List[Dict]:
@@ -2262,7 +2341,7 @@ def main():
     with open(HTML_PATH, "r", encoding="utf-8") as src, open(INDEX_PATH, "w", encoding="utf-8") as dst:
         dst.write(src.read())
 
-    send_bark_notification(res, delta_score, market_extra, macro_val, today)
+    send_push_notifications(res, delta_score, market_extra, macro_val, today)
 
     print(f"SUMMARY_SCORE={res['total_score']}")
     print(f"SUMMARY_REGIME={res['regime']}")

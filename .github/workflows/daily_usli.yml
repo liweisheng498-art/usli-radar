@@ -21,8 +21,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run USLI live refresh, generate HTML & send Bark push
+      - name: Run USLI live refresh, generate HTML & send mobile push
         env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
           BARK_URL: ${{ secrets.BARK_URL }}
           DASHBOARD_URL: https://liweisheng498-art.github.io/usli-radar/
         run: python3 daily_usli_app.py --live --html-only
