@@ -2558,5 +2558,45 @@
       "margin_dd": 55.8,
       "mmf": 93.5
     }
+  },
+  {
+    "date": "2026-12-10",
+    "total_score": 46.3,
+    "p1": 39.5,
+    "p2": 34.4,
+    "p3": 62.4,
+    "p4": 56.9,
+    "sp500": 7295.0,
+    "sp500_chg": 0.65,
+    "vals": {
+      "net_liq": 5.871,
+      "reserves": 2.95,
+      "tga": 860.6,
+      "rrp_buf": 0.35,
+      "sofr_iorb": 1.0,
+      "tips10y": 2.78,
+      "dxy": 104.01,
+      "hy_oas": 360.0,
+      "move": 106.3,
+      "nfci": -0.44,
+      "vix": 25.3,
+      "margin_dd": -3.3,
+      "mmf": 7.98
+    },
+    "scores": {
+      "net_liq": 51.2,
+      "reserves": 40.9,
+      "tga": 36.2,
+      "rrp_buf": 0.1,
+      "sofr_iorb": 55.0,
+      "tips10y": 9.2,
+      "dxy": 39.9,
+      "hy_oas": 71.4,
+      "move": 43.7,
+      "nfci": 69.0,
+      "vix": 30.3,
+      "margin_dd": 55.8,
+      "mmf": 93.5
+    }
   }
 ]
