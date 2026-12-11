@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-10",
-  "total_score": 46.3,
+  "as_of": "2026-12-11",
+  "total_score": 46.9,
   "regime": "紧平衡 / 结构性震荡",
   "action": "均衡防御：精选高确定性盈利资产，逢急跌分批布局，控制杠杆",
   "color": "#D97706",
   "pillar_scores": {
-    "P1_Quantity": 39.5,
+    "P1_Quantity": 41.2,
     "P2_Funding": 34.4,
     "P3_Credit": 62.4,
     "P4_Equity": 56.9
@@ -17,12 +17,12 @@
       "name_cn": "美联储净流动性 (WALCL−TGA−RRP)",
       "fred_id": "WALCL/WTREGEN/RRP",
       "unit": "$T",
-      "value": 5.871,
+      "value": 5.909,
       "score_0": 5.0,
       "score_50": 5.85,
       "score_100": 6.7,
       "weight_in_pillar": 0.35,
-      "score": 51.2,
+      "score": 53.5,
       "warning_desc": "< $5.5T 警戒",
       "note": "QT已停，但高TGA压制总量"
     },
@@ -47,12 +47,12 @@
       "name_cn": "财政部一般账户 (TGA 抽水)",
       "fred_id": "WTREGEN",
       "unit": "$B",
-      "value": 860.6,
+      "value": 823.0,
       "score_0": 1150.0,
       "score_50": 750.0,
       "score_100": 400.0,
       "weight_in_pillar": 0.2,
-      "score": 36.2,
+      "score": 40.9,
       "warning_desc": "> $850B 显著抽水",
       "note": "高位 $924B 叠加 RRP 归零直击准备金"
     },
@@ -214,7 +214,7 @@
     },
     "current": {
       "label": "当前基准（2026年11月底实际状态）",
-      "score": 46.3
+      "score": 46.9
     },
     "bear_crunch": {
       "label": "压力测试：准备金破 $2.7T + SOFR 跳升 +18bp + HY OAS 破 520bp",
@@ -223,7 +223,7 @@
   },
   "raw_inputs": {
     "walcl_t": 6.732,
-    "tga_b": 860.6,
+    "tga_b": 823.0,
     "rrp_b": 0.35,
     "reserves_t": 2.95,
     "qt_mode": 1.0,
