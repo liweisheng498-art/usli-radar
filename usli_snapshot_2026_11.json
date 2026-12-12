@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-11",
-  "total_score": 46.9,
-  "regime": "紧平衡 / 结构性震荡",
-  "action": "均衡防御：精选高确定性盈利资产，逢急跌分批布局，控制杠杆",
-  "color": "#D97706",
+  "as_of": "2026-12-12",
+  "total_score": 42.4,
+  "regime": "边际抽水 / 估值承压",
+  "action": "谨慎防御：降杠杆、增配现金/短债与高股息防御板块",
+  "color": "#EA580C",
   "pillar_scores": {
-    "P1_Quantity": 41.2,
-    "P2_Funding": 34.4,
+    "P1_Quantity": 42.0,
+    "P2_Funding": 15.2,
     "P3_Credit": 62.4,
     "P4_Equity": 56.9
   },
@@ -17,12 +17,12 @@
       "name_cn": "美联储净流动性 (WALCL−TGA−RRP)",
       "fred_id": "WALCL/WTREGEN/RRP",
       "unit": "$T",
-      "value": 5.909,
+      "value": 5.926,
       "score_0": 5.0,
       "score_50": 5.85,
       "score_100": 6.7,
       "weight_in_pillar": 0.35,
-      "score": 53.5,
+      "score": 54.5,
       "warning_desc": "< $5.5T 警戒",
       "note": "QT已停，但高TGA压制总量"
     },
@@ -47,12 +47,12 @@
       "name_cn": "财政部一般账户 (TGA 抽水)",
       "fred_id": "WTREGEN",
       "unit": "$B",
-      "value": 823.0,
+      "value": 805.5,
       "score_0": 1150.0,
       "score_50": 750.0,
       "score_100": 400.0,
       "weight_in_pillar": 0.2,
-      "score": 40.9,
+      "score": 43.1,
       "warning_desc": "> $850B 显著抽水",
       "note": "高位 $924B 叠加 RRP 归零直击准备金"
     },
@@ -77,12 +77,12 @@
       "name_cn": "SOFR − IORB 回购利差",
       "fred_id": "SOFR/IORB",
       "unit": "bps",
-      "value": 1.0,
+      "value": 25.0,
       "score_0": 20.0,
       "score_50": 2.0,
       "score_100": -8.0,
       "weight_in_pillar": 0.35,
-      "score": 55.0,
+      "score": 0.0,
       "warning_desc": "> +10bps 融资吃紧",
       "note": "当前 +5bps，轻度偏紧但未失控"
     },
@@ -214,7 +214,7 @@
     },
     "current": {
       "label": "当前基准（2026年11月底实际状态）",
-      "score": 46.9
+      "score": 42.4
     },
     "bear_crunch": {
       "label": "压力测试：准备金破 $2.7T + SOFR 跳升 +18bp + HY OAS 破 520bp",
@@ -223,11 +223,11 @@
   },
   "raw_inputs": {
     "walcl_t": 6.732,
-    "tga_b": 823.0,
+    "tga_b": 805.5,
     "rrp_b": 0.35,
     "reserves_t": 2.95,
     "qt_mode": 1.0,
-    "sofr_pct": 3.91,
+    "sofr_pct": 4.15,
     "iorb_pct": 3.9,
     "ust10y_pct": 4.94,
     "tips10y_pct": 2.78,
