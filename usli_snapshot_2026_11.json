@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-13",
-  "total_score": 42.4,
+  "as_of": "2026-12-14",
+  "total_score": 42.9,
   "regime": "边际抽水 / 估值承压",
   "action": "谨慎防御：降杠杆、增配现金/短债与高股息防御板块",
   "color": "#EA580C",
@@ -8,7 +8,7 @@
     "P1_Quantity": 42.0,
     "P2_Funding": 15.2,
     "P3_Credit": 62.4,
-    "P4_Equity": 56.9
+    "P4_Equity": 59.5
   },
   "indicators": [
     {
@@ -167,12 +167,12 @@
       "name_cn": "标普波动率 (CBOE VIX)",
       "fred_id": "VIXCLS",
       "unit": "点",
-      "value": 25.3,
+      "value": 23.25,
       "score_0": 35.0,
       "score_50": 19.0,
       "score_100": 12.0,
       "weight_in_pillar": 0.4,
-      "score": 30.3,
+      "score": 36.7,
       "warning_desc": "> 25 盘口深度骤降",
       "note": "25.3 反映 AI 仓位去化与高波动"
     },
@@ -214,7 +214,7 @@
     },
     "current": {
       "label": "当前基准（2026年11月底实际状态）",
-      "score": 42.4
+      "score": 42.9
     },
     "bear_crunch": {
       "label": "压力测试：准备金破 $2.7T + SOFR 跳升 +18bp + HY OAS 破 520bp",
@@ -235,7 +235,7 @@
     "hy_oas_bps": 360.0,
     "move_idx": 106.3,
     "nfci": -0.44,
-    "vix": 25.3,
+    "vix": 23.25,
     "margin_dd_pct": -3.3,
     "mmf_t": 7.98
   }
